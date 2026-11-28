@@ -8,10 +8,7 @@ import { Row, Col } from 'react-bootstrap';
 function Transactions() {
     console.log('Transactions - entered')
 
-    const [dateFilters, setDateFilters] = useState(new Map())
-    console.log("Transactions - current dateFilters:");
-    for (const f of dateFilters.entries()) console.log(f);
-
+    const [filters, setFilters] = useState(new Map())
     const [transactionExclusionTrigger, setTransactionExclusion] = useState(false);
     const location = useLocation();
     const transactionsTableRef = useRef(null);
@@ -26,15 +23,15 @@ function Transactions() {
         visibleRows.push(i);
 
       filterTableByDate()
-      filterTableByTransactionType()
+      //filterTableByTransactionType()
     })
 
     function filterTableByDate() {
       console.log("Transactions - filterTableByDate - entered");
 
-      dateFilters.forEach((v,k) => {
-        const dateFrom = v[0];
-        const dateTo = v[1];
+      if (filters.has("Date Filter")) {
+        const dateFrom = filters.get("Date Filter")[0];
+        const dateTo = filters.get("Date Filter")[1];
         const tr = transactionsTableRef.current.getElementsByTagName("tr");
         let indexesToDrop = []
         for (let i = 0; i < visibleRows.length; i++) {
@@ -48,9 +45,9 @@ function Transactions() {
         console.log("Transactions - filterTableByDate - number of indexesToDrop: " + indexesToDrop.length)
         visibleRows = visibleRows.filter(it => !indexesToDrop.includes(it))
         console.log("Transactions - filterTableByDate - visibleRows count after filter:" + visibleRows.length)
-      })
+      }
     }
-
+/*
     function filterTableByTransactionType() {
       console.log("Stats - filterTableByTransactionType - entered");
 
@@ -72,7 +69,7 @@ function Transactions() {
       visibleRows = visibleRows.filter(it => !indexesToDrop.includes(it))
       console.log("Stats - filterTableByTransactionType - visibleRows count after filter:" + visibleRows.length)
     }
-
+*/
     function calculateView() {
         window.event.preventDefault();
 
@@ -128,16 +125,22 @@ function Transactions() {
 
       window.event.preventDefault();
 
-      console.log("Transactions - addDateFilter - current dateFilters:");
-      for (const dateFilter of dateFilters.entries()) console.log(dateFilter);
-
-      const dateFrom = new Date(document.getElementById("table-search-date-from").value)
-      const dateTo = new Date(document.getElementById("table-search-date-to").value)
+      const dateFromValue = document.getElementById("table-search-date-from").value
+      const dateToValue = document.getElementById("table-search-date-to").value
+      const dateFrom = new Date(dateFromValue)
+      const dateTo = new Date(dateToValue)
       console.log("Transactions - addDateFilter - dateFrom: " + dateFrom + ", dateTo: " + dateTo);
 
       const newFilters = new Map();
-      newFilters.set("Date Filter " + String(dateFilters.size + 1), [dateFrom, dateTo]);
-      setDateFilters(newFilters);
+      newFilters.set("Date Filter", [dateFrom, dateTo, dateFromValue, dateToValue]);
+      setFilters(newFilters);
+    }
+
+    function addTransactionTypeFilter(event) {
+      console.log("Transactions - addTransactionTypeFilter - entered")
+      const newFilters = new Map();
+      newFilters.set("Transaction Type Filter", event.target.value);
+      setFilters(newFilters);
     }
 
     function excludeTransactionFromStats() {
@@ -185,7 +188,12 @@ function Transactions() {
             <Row className='mt-2'>
                 <form>
                   <div className='input-group input-group-sm'>
-                    <input type="date" className='form-control form-control-sm' id="table-search-date-from"/>
+                    <input
+                      type="date"
+                      className='form-control form-control-sm'
+                      id="table-search-date-from"
+                      {...(filters.has("Date Filter") ? {value: filters.get("Date Filter")[2]} : {})}
+                    />
                     <input type="date" className='form-control form-control-sm' id="table-search-date-to"/>
                     <button onClick={addDateFilter} className="btn btn-primary btn-sm">Filtruj</button>
                   </div>
@@ -193,7 +201,7 @@ function Transactions() {
             </Row>
             <Row className='mt-2'>
               <Col>
-                <select className='form-select form-select-sm' onSelect={}>
+                <select className='form-select form-select-sm' onChange={(event) => addTransactionTypeFilter(event)}>
                     <option>Wszystkie tranzakcje</option>
                     <option>Przychody</option>
                     <option>Wydatki</option>
@@ -221,14 +229,6 @@ function Transactions() {
                     <option>Płatność kartą</option>
                 </select>
               </Col>
-            </Row>
-            <Row>
-                {Array.from(dateFilters, ([key, value]) => (
-                  <span id={key}>
-                    {value[0].toLocaleDateString()} - {value[1].toLocaleDateString()}
-                    <button type="button" className="btn-close"></button>
-                  </span>
-                ))}
             </Row>
           </Col>
           <Col className='col-sm-9'>  
