@@ -13,6 +13,7 @@ function Transactions() {
     const location = useLocation();
     const transactionsTableRef = useRef(null);
     const navigate = useNavigate();
+    var visibleRows = [];
 
     useEffect(() => {
       console.log("Transactions - useEffect - entering");
@@ -23,7 +24,7 @@ function Transactions() {
         visibleRows.push(i);
 
       filterTableByDate()
-      //filterTableByTransactionType()
+      filterTableByTransactionType()
     })
 
     function filterTableByDate() {
@@ -36,60 +37,49 @@ function Transactions() {
         let indexesToDrop = []
         for (let i = 0; i < visibleRows.length; i++) {
           const tdDate = new Date(tr[i].getElementsByTagName("td")[0].textContent);
-          if( !((tdDate >= dateFrom) && (tdDate <= dateTo)) ) {
+          if( !((tdDate <= dateTo) && (tdDate >= dateFrom)) ) {
             tr[i].style.display = "none";
             indexesToDrop.push(i)
           }
+          else tr[i].style.display = "";
         }
 
         console.log("Transactions - filterTableByDate - number of indexesToDrop: " + indexesToDrop.length)
         visibleRows = visibleRows.filter(it => !indexesToDrop.includes(it))
-        console.log("Transactions - filterTableByDate - visibleRows count after filter:" + visibleRows.length)
+        console.log("Transactions - filterTableByDate - visibleRows count after filter: " + visibleRows.length)
       }
     }
-/*
+
     function filterTableByTransactionType() {
-      console.log("Stats - filterTableByTransactionType - entered");
+      console.log("Transactions - filterTableByTransactionType - entered");
 
-      const tr = document.getElementById("transactions-table").getElementsByTagName("tr");
-      let indexesToDrop = []
-      for (let i = 0; i < visibleRows.length; i++) {
-        const tdAmount = parseFloat(tr[visibleRows[i]].getElementsByTagName("td")[1].textContent.split(' ')[0].replace(",", "."));
-        if (transactionTypeFilter === "radio-income" && (tdAmount < 0)) {
-            tr[visibleRows[i]].style.display = "none";
-            indexesToDrop.push(i);
+      if (filters.has('Transaction Type Filter')) {
+        const transTypeDropdownValue = filters.get('Transaction Type Filter');
+        const tr = transactionsTableRef.current.getElementsByTagName("tr");
+        let indexesToDrop = []
+        for (let i = 0; i < visibleRows.length; i++) {
+          if ((transTypeDropdownValue === "Przychody") || (transTypeDropdownValue === "Wydatki")) {
+            const tdAmount = parseFloat(tr[visibleRows[i]].getElementsByTagName("td")[1].textContent.split(' ')[0].replace(",", "."));
+            if (transTypeDropdownValue === "Przychody")
+              if (tdAmount < 0) {
+                tr[visibleRows[i]].style.display = "none";
+                indexesToDrop.push(i);
+              }
+              else tr[visibleRows[i]].style.display = "";
+            else if (transTypeDropdownValue === "Wydatki")
+              if (tdAmount > 0) {
+                tr[visibleRows[i]].style.display = "none";
+                indexesToDrop.push(i);
+              }
+              else tr[visibleRows[i]].style.display = "";
+          }
         }
-        else if (transactionTypeFilter === "radio-expenses" && (tdAmount > 0)) {
-            tr[visibleRows[i]].style.display = "none";
-            indexesToDrop.push(i);
-        }
+
+        console.log("Transactions - filterTableByTransactionType - number of indexesToDrop: " + indexesToDrop.length)
+        visibleRows = visibleRows.filter(it => !indexesToDrop.includes(it))
+        console.log("Transactions - filterTableByTransactionType - visibleRows count after filter: " + visibleRows.length)
       }
-
-      console.log("Stats - filterTableByTransactionType - indexesToDrop: " + indexesToDrop)
-      visibleRows = visibleRows.filter(it => !indexesToDrop.includes(it))
-      console.log("Stats - filterTableByTransactionType - visibleRows count after filter:" + visibleRows.length)
     }
-*/
-    function calculateView() {
-        window.event.preventDefault();
-
-        var xhr = new XMLHttpRequest();
-        var viewName = document.getElementById('view-name-input').value;
-        xhr.open("PATCH", process.env.REACT_APP_BACKEND_URL + '/stat/view/' + viewName, false);
-        xhr.setRequestHeader('Content-Type', 'text/plain');
-        const visibleDbIds = visibleRows.map(i => rawTransactions[i].id);
-        xhr.send(visibleDbIds.toString());
-        
-        navigate('/overall', {
-            state: {
-                username: location.state.username,
-                password: location.state.password
-            },
-            replace: true
-        })
-    }
-
-    var visibleRows = []
 
     function filterTableByText() {
       visibleRows = []
@@ -131,16 +121,35 @@ function Transactions() {
       const dateTo = new Date(dateToValue)
       console.log("Transactions - addDateFilter - dateFrom: " + dateFrom + ", dateTo: " + dateTo);
 
-      const newFilters = new Map();
+      const newFilters = new Map(filters);
       newFilters.set("Date Filter", [dateFrom, dateTo, dateFromValue, dateToValue]);
       setFilters(newFilters);
     }
 
     function addTransactionTypeFilter(event) {
       console.log("Transactions - addTransactionTypeFilter - entered")
-      const newFilters = new Map();
+      const newFilters = new Map(filters);
       newFilters.set("Transaction Type Filter", event.target.value);
       setFilters(newFilters);
+    }
+
+    function calculateView() {
+        window.event.preventDefault();
+
+        var xhr = new XMLHttpRequest();
+        var viewName = document.getElementById('view-name-input').value;
+        xhr.open("PATCH", process.env.REACT_APP_BACKEND_URL + '/stat/view/' + viewName, false);
+        xhr.setRequestHeader('Content-Type', 'text/plain');
+        const visibleDbIds = visibleRows.map(i => rawTransactions[i].id);
+        xhr.send(visibleDbIds.toString());
+        
+        navigate('/overall', {
+            state: {
+                username: location.state.username,
+                password: location.state.password
+            },
+            replace: true
+        })
     }
 
     function excludeTransactionFromStats() {
@@ -192,9 +201,12 @@ function Transactions() {
                       type="date"
                       className='form-control form-control-sm'
                       id="table-search-date-from"
-                      {...(filters.has("Date Filter") ? {value: filters.get("Date Filter")[2]} : {})}
                     />
-                    <input type="date" className='form-control form-control-sm' id="table-search-date-to"/>
+                    <input
+                      type="date"
+                      className='form-control form-control-sm'
+                      id="table-search-date-to"
+                    />
                     <button onClick={addDateFilter} className="btn btn-primary btn-sm">Filtruj</button>
                   </div>
                 </form>
