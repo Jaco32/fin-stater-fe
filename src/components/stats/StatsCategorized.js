@@ -43,6 +43,12 @@ function StatsCategorized() {
 
     const mappedCategories = statsCategorized.map(categoryItem => categoryItem.category).map(category => mapCategories(category))
 
+    let subcategories = []
+    for (let i = 0; i < statsCategorized.length; i++) {
+      const categorySubcategories = Object.keys(statsCategorized[i].subcategoryStat).map(subCategory => mapSubcategories(subCategory));
+      subcategories = subcategories.concat(categorySubcategories);
+    }
+
     return (
         <>
             <Header/>
@@ -57,7 +63,7 @@ function StatsCategorized() {
                     </Col>
                 </Row>
             </Container>
-            <Transactions mappedCategories={mappedCategories}/>
+            <Transactions mappedCategories={mappedCategories} mappedSubcategories={subcategories}/>
         </>
     )
 }

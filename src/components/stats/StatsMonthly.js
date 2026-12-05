@@ -59,7 +59,7 @@ function StatsMonthly() {
                     </Col>
                 </Row>
             </Container>
-            <Transactions mappedCategories={[]}/>
+            <Transactions mappedCategories={[]} mappedSubcategories={[]}/>
         </>
     )
 }
