@@ -1,12 +1,12 @@
 import Header from './../Header';
 import Transactions from './../Transactions';
 import StatsTabs from './StatsTabs';
+import Categorized from './Categorized'
 import { Row, Col } from 'react-bootstrap';
 import Container from 'react-bootstrap/Container';
-import { Bar } from 'react-chartjs-2';
-import Categorized from './Categorized'
 import { getCategorizedStatsSynch } from '../../backend/stats';
 import { getCategorizedStatBarChartData } from '../../utils/charts';
+import { mapCategories, mapSubcategories } from '../../utils/parse';
 import {
   Chart,
   Legend,
@@ -19,6 +19,7 @@ import {
   LineElement,
   Title
 } from 'chart.js';
+import { Bar } from 'react-chartjs-2';
 import { useLocation } from 'react-router-dom';
 
 function StatsCategorized() {
@@ -40,6 +41,8 @@ function StatsCategorized() {
       },
     }
 
+    const mappedCategories = statsCategorized.map(categoryItem => categoryItem.category).map(category => mapCategories(category))
+
     return (
         <>
             <Header/>
@@ -54,7 +57,7 @@ function StatsCategorized() {
                     </Col>
                 </Row>
             </Container>
-            <Transactions/>
+            <Transactions mappedCategories={mappedCategories}/>
         </>
     )
 }

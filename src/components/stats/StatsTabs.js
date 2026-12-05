@@ -19,13 +19,13 @@ function StatsTabs() {
     return (
         <ul className="nav nav-tabs small justify-content-center mt-2">
             <li className="nav-item">
-                <a className={window.location.pathname === '/overall' ? 'nav-link active' : 'nav-link'}  onClick={() => navigateToStat("/overall")}>Overall</a>
+                <a className={window.location.pathname === '/overall' ? 'nav-link active' : 'nav-link'}  onClick={() => navigateToStat("/overall")}>Całościowe</a>
             </li>
             <li className="nav-item">
-                <a className={window.location.pathname === '/monthly' ? 'nav-link active' : 'nav-link'} onClick={() => navigateToStat("/monthly")}>Monthly</a>
+                <a className={window.location.pathname === '/monthly' ? 'nav-link active' : 'nav-link'} onClick={() => navigateToStat("/monthly")}>Miesięczne</a>
             </li>
             <li className="nav-item">
-                <a className={window.location.pathname === '/categorized' ? 'nav-link active' : 'nav-link'} onClick={() => navigateToStat("/categorized")}>Categorized</a>
+                <a className={window.location.pathname === '/categorized' ? 'nav-link active' : 'nav-link'} onClick={() => navigateToStat("/categorized")}>Kategoryzowane</a>
             </li>
         </ul>
     )

@@ -52,7 +52,7 @@ function StatsOverall() {
                     <Col>{Object.keys(overallBarData).length !== 0 ? <Bar data={overallBarData} options={overallBarOptions}/> : <h3>Overall</h3>}</Col>
                 </Row>
             </Container>
-            <Transactions/>
+            <Transactions mappedCategories={[]}/>
         </>
     )
 }

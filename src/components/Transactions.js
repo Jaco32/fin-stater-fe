@@ -5,8 +5,8 @@ import { parseTransactions } from '../utils/parse';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Row, Col } from 'react-bootstrap';
 
-function Transactions() {
-    console.log('Transactions - entered')
+function Transactions(mappedCategoriesProp) {
+    console.log('Transactions - entered - mappedCategories = ' + mappedCategoriesProp.mappedCategories);
 
     const [filters, setFilters] = useState(new Map())
     const [transactionExclusionTrigger, setTransactionExclusion] = useState(false);
@@ -224,7 +224,7 @@ function Transactions() {
             <Row className='mt-2'>
               <Col>
                 <select className='form-select form-select-sm'>
-                    <option>Jedzenie</option>
+                    {mappedCategoriesProp.mappedCategories.map(category => <option>{category}</option>)}
                 </select>
               </Col>
             </Row>

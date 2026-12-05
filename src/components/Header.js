@@ -3,7 +3,6 @@ import Navbar from 'react-bootstrap/Navbar';
 import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Form from 'react-bootstrap/Form';
-import { InputGroup } from "react-bootstrap";
 
 function Header() {
     console.log("Header - entering/rendering")
@@ -96,12 +95,10 @@ function Header() {
                 <Navbar.Collapse id="basic-navbar-nav">
                     <Nav>
                         {add_file_flag && (
-                            <Nav.Link>
-                                <Form className="ms-2">
-                                    <label htmlFor="add-file">Dodaj plik z tranzakcjami</label>
-                                    <Form.Control type="file" onChange={handleFileUpload} id="add-file" hidden/>
-                                </Form>
-                            </Nav.Link>
+                            <Form className="ms-2">
+                                <label htmlFor="add-file">Dodaj plik z tranzakcjami</label>
+                                <Form.Control type="file" onChange={handleFileUpload} id="add-file" hidden/>
+                            </Form>
                         )}
                             
                         {log_out_flag && (
