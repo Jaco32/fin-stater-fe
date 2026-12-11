@@ -166,6 +166,11 @@ function Transactions({mappedCategories, mappedSubcategories}) {
     const rawTransactions = getTransactionsSynch([location.state.username, location.state.password])
     const parsedTransactions = parseTransactions(rawTransactions, excludeTransactionFromStats)
 
+    const transactionKinds = new Set();
+    for (let i = 0; i < rawTransactions.length; i++) {
+      transactionKinds.add(rawTransactions[i].type);
+    }
+
     return (
       <Container className='mt-2 mw-100 small'>      
         <Row>
@@ -238,7 +243,7 @@ function Transactions({mappedCategories, mappedSubcategories}) {
             <Row className='mt-2'>
               <Col>
                 <select className='form-select form-select-sm'>
-                    <option>Płatność kartą</option>
+                    {Array.from(transactionKinds).map(transactionKind => <option>{transactionKind}</option>)}
                 </select>
               </Col>
             </Row>

@@ -8,28 +8,22 @@ function UploadTransactions() {
     const location = useLocation();
 
     function handleFileUpload() {
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", process.env.REACT_APP_BACKEND_URL + '/transaction/upload/', false);
+        const creds = btoa(location.state.username + ":" + location.state.password);
+        xhr.setRequestHeader('Authorization', 'Basic ' + creds)
         const file = document.getElementById('id-transactions-file-upload').files[0];
-        let myPromise = file.arrayBuffer();
-        myPromise.then(
-            function(value) {
-                var xhr = new XMLHttpRequest();
-                xhr.open("POST", process.env.REACT_APP_BACKEND_URL + '/transaction/upload/', false);
-                const creds = btoa(location.state.username + ":" + location.state.password);
-                xhr.setRequestHeader('Authorization', 'Basic ' + creds)
-                if (file.name.split(".")[1] === "xlsx") {
-                    xhr.setRequestHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-                } else {
-                    xhr.setRequestHeader('Content-Type', 'text/csv');
-                }
-                xhr.send(value);
-                navigate("/overall", {
-                    state: {
-                        username: location.state.username,
-                        password: location.state.password
-                    },
-                    replace: true
-                })
-        });
+        const reqFormData = new FormData();
+        reqFormData.append("fileName", file.name);
+        reqFormData.append("fileContent", file);
+        xhr.send(reqFormData);
+        navigate("/overall", {
+            state: {
+                username: location.state.username,
+                password: location.state.password
+            },
+            replace: true
+        })
     }
 
     return (
