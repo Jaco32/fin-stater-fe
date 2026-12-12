@@ -1,42 +1,44 @@
-export function parseTransactions(transactions, toogleFunction) {
-    if (transactions !== undefined) {
+export function parseTransactions(transactions, toogleFunction)
+{
+    if (transactions !== undefined)
+    {
+        console.log("parseTransactions - count: " + transactions.length)
+        
         const plnFormatter = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN" });
         const transactionsItems = []
-        console.log("parseTransactions - count: " + transactions.length)
+        let colorPalette = ['table-warning', 'table-info', 'table-active']
+        const colorsMapping = new Map();
+        
         for (let i = 0; i < transactions.length; i++) {
+            let bgColor = 'table-light';
             if (transactions[i].usedForCalculation === false) {
-                console.log("parseTransactions - setting transaction " + i + " as not used")
-                transactionsItems.push(
-                    <tr id={"tttr"+i} key={i} className="table-danger" onClick={toogleFunction}>
-                        <td style={{whiteSpace: 'nowrap'}}>{transactions[i].date.substr(0, 10)}</td>
-                        <td style={{textAlign: 'center'}}>{plnFormatter.format(transactions[i].amount)}</td>
-                        <td style={{textAlign: 'center'}}>{mapCategories(transactions[i].category)}</td>
-                        <td>{mapSubcategories(transactions[i].subcategory)}</td>
-                        <td>{transactions[i].description}</td>
-                        <td>{transactions[i].additional_info}</td>
-                        <td>{transactions[i].additional_info_2}</td>
-                        <td>{transactions[i].sender}</td>
-                        <td>{transactions[i].receiver}</td>
-                        <td style={{whiteSpace: 'nowrap'}}>{transactions[i].type}</td>
-                    </tr>
-                );
+                console.log("parseTransactions - setting transaction " + i + " as not used");
+                bgColor = 'table-danger';
             }
             else {
-                transactionsItems.push(
-                    <tr id={"tttr"+i} key={i} className="table-light" onClick={toogleFunction}>
-                        <td style={{whiteSpace: 'nowrap'}}>{transactions[i].date.substr(0, 10)}</td>
-                        <td style={{textAlign: 'center'}}>{plnFormatter.format(transactions[i].amount)}</td>
-                        <td style={{textAlign: 'center'}}>{mapCategories(transactions[i].category)}</td>
-                        <td>{mapSubcategories(transactions[i].subcategory)}</td>
-                        <td>{transactions[i].description}</td>
-                        <td>{transactions[i].additional_info}</td>
-                        <td>{transactions[i].additional_info_2}</td>
-                        <td>{transactions[i].sender}</td>
-                        <td>{transactions[i].receiver}</td>
-                        <td style={{whiteSpace: 'nowrap'}}>{transactions[i].type}</td>
-                    </tr>
-                );
+                if (!colorsMapping.has(transactions[i].fileName)) {
+                    colorsMapping.set(transactions[i].fileName, colorPalette[0]);
+                    colorPalette = colorPalette.slice(1);
+                }
+                
+                bgColor = colorsMapping.get(transactions[i].fileName)
             }
+            
+            transactionsItems.push(
+                <tr id={"tttr"+i} key={i} className={bgColor} onClick={toogleFunction}>
+                    <td style={{whiteSpace: 'nowrap'}}>{transactions[i].date.substr(0, 10)}</td>
+                    <td style={{textAlign: 'center'}}>{plnFormatter.format(transactions[i].amount)}</td>
+                    <td style={{textAlign: 'center'}}>{mapCategories(transactions[i].category)}</td>
+                    <td>{mapSubcategories(transactions[i].subcategory)}</td>
+                    <td>{transactions[i].description}</td>
+                    <td>{transactions[i].additional_info}</td>
+                    <td>{transactions[i].additional_info_2}</td>
+                    <td>{transactions[i].sender}</td>
+                    <td>{transactions[i].receiver}</td>
+                    <td style={{whiteSpace: 'nowrap'}}>{transactions[i].type}</td>
+                </tr>
+            );
+
         }
 
         return transactionsItems;
