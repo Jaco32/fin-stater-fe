@@ -1,15 +1,19 @@
-import Container from 'react-bootstrap/Container';
 import { useState, useRef, useEffect } from 'react';
 import { getTransactionsSynch } from '../backend/stats';
 import { parseTransactions } from '../utils/parse';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Row, Col } from 'react-bootstrap';
+import { Container, Row, Col, Modal, Button } from 'react-bootstrap';
 
 function Transactions({mappedCategories, mappedSubcategories}) {
     console.log('Transactions - entered - mappedCategories = ' + mappedCategories + ', mappedSubcategories = ' + mappedSubcategories);
 
     const [filters, setFilters] = useState(new Map())
     const [transactionExclusionTrigger, setTransactionExclusion] = useState(false);
+
+    const [isModalOpen, setModalState] = useState(false)
+    const handleModalClose = () => setModalState(false);
+    const handleModalShow = () => setModalState(true)
+    
     const location = useLocation();
     const transactionsTableRef = useRef(null);
     const navigate = useNavigate();
@@ -164,7 +168,7 @@ function Transactions({mappedCategories, mappedSubcategories}) {
     }
 
     const rawTransactions = getTransactionsSynch([location.state.username, location.state.password])
-    const parsedTransactions = parseTransactions(rawTransactions, excludeTransactionFromStats)
+    const parsedTransactions = parseTransactions(rawTransactions, excludeTransactionFromStats, handleModalShow)
 
     const transactionKinds = new Set();
     for (let i = 0; i < rawTransactions.length; i++) {
@@ -172,6 +176,7 @@ function Transactions({mappedCategories, mappedSubcategories}) {
     }
 
     return (
+      <>
       <Container className='mt-2 mw-100 small'>      
         <Row>
           <Col className='border border-secondary rounded-3 shadow-sm ms-2 me-2' style={{ minWidth: 0, flexDirection: "column", display: "flex" }}>
@@ -253,6 +258,7 @@ function Transactions({mappedCategories, mappedSubcategories}) {
               <table id="transactions-table" className="table table-hover table-sm">
                 <thead className="table-primary">
                   <tr style={{ position: 'sticky', top: 0, fontSize: '12px' }}>
+                    <th></th>
                     <th>Data</th>
                     <th>Kwota</th>
                     <th>Kategoria</th>
@@ -273,7 +279,37 @@ function Transactions({mappedCategories, mappedSubcategories}) {
           </Col>
         </Row>
       </Container>
+
+      <Modal show={isModalOpen}>
+        <Modal.Dialog>
+          <Modal.Header closeButton>
+            <Modal.Title>Zmień kategorię i podkategorie</Modal.Title>
+          </Modal.Header>
+
+          <form onSubmit={handleModalSubmit}>
+            <Modal.Body>
+                <select className='form-select form-select-sm mb-3'>
+                  {mappedCategories.map(category => <option>{category}</option>)}
+                </select>
+                <select className='form-select form-select-sm'>
+                  {mappedSubcategories.map(subcategory => <option>{subcategory}</option>)}
+                </select>
+            </Modal.Body>
+
+            <Modal.Footer>
+              <Button variant="secondary" onClick={handleModalClose}>Zamknij</Button>
+              <Button variant="primary" type="submit">Zapisz zmiany</Button>
+            </Modal.Footer>
+          </form>          
+        </Modal.Dialog>
+      </Modal>
+      </>
     )
+
+    function handleModalSubmit() {
+      window.event.preventDefault();
+      alert("OK");
+    }
 }
 
 export default Transactions;
