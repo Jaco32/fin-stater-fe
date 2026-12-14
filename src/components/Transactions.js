@@ -157,7 +157,7 @@ function Transactions({mappedCategories, mappedSubcategories}) {
     }
 
     function excludeTransactionFromStats() {
-      const dBTransactionsTableId = rawTransactions[window.event.target.parentNode.rowIndex-1].id
+      const dBTransactionsTableId = rawTransactions[window.event.target.parentNode.parentNode.rowIndex-1].id
       const urlPart = "/transaction/toogleforstats/" + dBTransactionsTableId
       console.log("Sending '" + urlPart + "'")
       let xhr = new XMLHttpRequest()

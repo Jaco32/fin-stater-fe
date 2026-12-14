@@ -1,4 +1,4 @@
-export function parseTransactions(transactions, toogleFunction, modalShowFunction)
+export function parseTransactions(transactions, excludeFunction, modalShowFunction)
 {
     if (transactions !== undefined)
     {
@@ -26,9 +26,9 @@ export function parseTransactions(transactions, toogleFunction, modalShowFunctio
             
             transactionsItems.push(
                 <tr id={"tttr"+i} key={i} className={bgColor}>
-                    <th>
-                        <span onClick={modalShowFunction}>&#9997;</span>
-                        <span onClick={toogleFunction}>&#9757;</span>
+                    <th style={{ fontSize: '16px' }}>
+                        <span onClick={modalShowFunction} style={{ cursor: 'pointer' }}>&#9997;</span>
+                        <span onClick={excludeFunction} style={{ cursor: 'pointer' }}>&#9757;</span>
                     </th>
                     <td style={{whiteSpace: 'nowrap'}}>{transactions[i].date.substr(0, 10)}</td>
                     <td style={{textAlign: 'center'}}>{plnFormatter.format(transactions[i].amount)}</td>
