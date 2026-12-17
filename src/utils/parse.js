@@ -32,7 +32,7 @@ export function parseTransactions(transactions, excludeFunction, modalShowFuncti
                     </th>
                     <td style={{whiteSpace: 'nowrap'}}>{transactions[i].date.substr(0, 10)}</td>
                     <td style={{textAlign: 'center'}}>{plnFormatter.format(transactions[i].amount)}</td>
-                    <td style={{textAlign: 'center'}}>{mapCategories(transactions[i].category)}</td>
+                    <td style={{textAlign: 'center'}}>{transactions[i].category}</td>
                     <td>{mapSubcategories(transactions[i].subcategory)}</td>
                     <td>{transactions[i].description}</td>
                     <td>{transactions[i].additional_info}</td>

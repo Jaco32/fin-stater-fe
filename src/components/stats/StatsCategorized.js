@@ -41,7 +41,7 @@ function StatsCategorized() {
       },
     }
 
-    const mappedCategories = statsCategorized.map(categoryItem => categoryItem.category).map(category => mapCategories(category))
+    const mappedCategories = statsCategorized.map(categoryItem => categoryItem.category)//.map(category => mapCategories(category))
 
     let subcategories = []
     for (let i = 0; i < statsCategorized.length; i++) {

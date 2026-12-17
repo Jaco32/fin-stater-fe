@@ -21,7 +21,7 @@ function Categorized({stPerCt}) {
       if ((categorizedStats !== undefined) && (categorizedStats.length > 0))
       {
         const plnFormatter = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN" });
-        const mappedCategories = categorizedStats.map(categoryItem => categoryItem.category).map(category => mapCategories(category))
+        const mappedCategories = categorizedStats.map(categoryItem => categoryItem.category)//.map(category => mapCategories(category))
 
         if (toogle.size === 0) {
             const initialToogle = new Map();

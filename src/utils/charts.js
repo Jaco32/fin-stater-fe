@@ -52,7 +52,7 @@ const colorPalette = [
 export function getCategorizedStatBarChartData(categorizedStats) {
   let categorizedStatBarChartData = {}
   if (categorizedStats.length != 0) {
-    const categorizedBarLabels = categorizedStats.map(categoryItem => categoryItem.category).map(category => mapCategories(category));
+    const categorizedBarLabels = categorizedStats.map(categoryItem => categoryItem.category)//.map(category => mapCategories(category));
     let categorizedBarDataSet = []
     for(let i = 0; i < categorizedBarLabels.length; i++) {
       categorizedBarDataSet.push({

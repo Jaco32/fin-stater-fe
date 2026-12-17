@@ -10,9 +10,12 @@ function Transactions({mappedCategories, mappedSubcategories}) {
     const [filters, setFilters] = useState(new Map())
     const [transactionExclusionTrigger, setTransactionExclusion] = useState(false);
 
-    const [isModalOpen, setModalState] = useState(false)
-    const handleModalClose = () => setModalState(false);
-    const handleModalShow = () => setModalState(true)
+    const [isModalOpen, setModalState] = useState([false])
+    const handleModalClose = () => setModalState([false]);
+    const handleModalShow = () => {
+      const dBTransactionsTableId = rawTransactions[window.event.target.parentNode.parentNode.rowIndex-1].id
+      setModalState([true, dBTransactionsTableId]);
+    }
     
     const location = useLocation();
     const transactionsTableRef = useRef(null);
@@ -280,13 +283,13 @@ function Transactions({mappedCategories, mappedSubcategories}) {
         </Row>
       </Container>
 
-      <Modal show={isModalOpen}>
+      <Modal show={isModalOpen[0]}>
         <Modal.Dialog>
           <Modal.Header closeButton>
             <Modal.Title>Zmień kategorię i podkategorie</Modal.Title>
           </Modal.Header>
 
-          <form onSubmit={handleModalSubmit}>
+          <form onSubmit={(event) => handleModalSubmit(event)}>
             <Modal.Body>
                 <select className='form-select form-select-sm mb-3'>
                   {mappedCategories.map(category => <option>{category}</option>)}
@@ -306,9 +309,26 @@ function Transactions({mappedCategories, mappedSubcategories}) {
       </>
     )
 
-    function handleModalSubmit() {
-      window.event.preventDefault();
-      alert("OK");
+    function handleModalSubmit(event) {
+      event.preventDefault();
+      const formSelects = event.target.getElementsByTagName('select');
+
+      var xhr = new XMLHttpRequest();
+      xhr.open("PATCH", process.env.REACT_APP_BACKEND_URL + '/transaction/categories/update', false);
+      const creds = btoa(location.state.username + ":" + location.state.password);
+      xhr.setRequestHeader('Authorization', 'Basic ' + creds)
+      const reqFormData = new FormData();
+      reqFormData.append("id", isModalOpen[1]);
+      reqFormData.append("category", formSelects[0].value);
+      reqFormData.append("subcategory", formSelects[1].value);
+      xhr.send(reqFormData);
+      navigate("/overall", {
+          state: {
+              username: location.state.username,
+              password: location.state.password
+          },
+          replace: true
+      })
     }
 }
 

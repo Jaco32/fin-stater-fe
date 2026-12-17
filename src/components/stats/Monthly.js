@@ -31,7 +31,7 @@ function Monthly({stPerMonth}) {
                 for (let j = 0; j < monthlyStats[i].categorizedMonthly.length; j++) {
                     const mappedCategories = monthlyStats[i].categorizedMonthly
                                                 .map(categoryItem => categoryItem.category)
-                                                .map(category => mapCategories(category))
+                                                //.map(category => mapCategories(category))
                     categorizedMonthly.push(
                         <tr key={j}>
                             <td></td>
