@@ -311,17 +311,21 @@ function Transactions({mappedCategories, mappedSubcategories}) {
 
     function handleModalSubmit(event) {
       event.preventDefault();
-      const formSelects = event.target.getElementsByTagName('select');
 
       var xhr = new XMLHttpRequest();
       xhr.open("PATCH", process.env.REACT_APP_BACKEND_URL + '/transaction/categories/update', false);
+      
       const creds = btoa(location.state.username + ":" + location.state.password);
       xhr.setRequestHeader('Authorization', 'Basic ' + creds)
+      
+      const formSelects = event.target.getElementsByTagName('select');
       const reqFormData = new FormData();
       reqFormData.append("id", isModalOpen[1]);
       reqFormData.append("category", formSelects[0].value);
       reqFormData.append("subcategory", formSelects[1].value);
+
       xhr.send(reqFormData);
+      
       navigate("/overall", {
           state: {
               username: location.state.username,

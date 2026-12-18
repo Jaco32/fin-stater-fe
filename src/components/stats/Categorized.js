@@ -1,8 +1,5 @@
 import { useState } from 'react';
-import {
-  mapCategories,
-  mapSubcategories
-} from '../../utils/parse';
+import { mapSubcategories } from '../../utils/parse';
 import { filterTableByTransactionCategory } from '../../utils/filter'
 
 function Categorized({stPerCt}) {
@@ -21,7 +18,7 @@ function Categorized({stPerCt}) {
       if ((categorizedStats !== undefined) && (categorizedStats.length > 0))
       {
         const plnFormatter = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN" });
-        const mappedCategories = categorizedStats.map(categoryItem => categoryItem.category)//.map(category => mapCategories(category))
+        const mappedCategories = categorizedStats.map(categoryItem => categoryItem.category)
 
         if (toogle.size === 0) {
             const initialToogle = new Map();

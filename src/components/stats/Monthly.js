@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { mapCategories } from '../../utils/parse';
 import { filterTableByMonth } from '../../utils/filter'
 
 function Monthly({stPerMonth}) {
@@ -29,9 +28,7 @@ function Monthly({stPerMonth}) {
             {
                 const categorizedMonthly = []
                 for (let j = 0; j < monthlyStats[i].categorizedMonthly.length; j++) {
-                    const mappedCategories = monthlyStats[i].categorizedMonthly
-                                                .map(categoryItem => categoryItem.category)
-                                                //.map(category => mapCategories(category))
+                    const mappedCategories = monthlyStats[i].categorizedMonthly.map(categoryItem => categoryItem.category)
                     categorizedMonthly.push(
                         <tr key={j}>
                             <td></td>

@@ -93,32 +93,6 @@ export function parseOverallStats(overallStats)
     return overallStatsTBody;
 }
 
-export function mapCategories(category) {
-    //console.log("Mapping category: " + category)
-    switch(category) {
-        case "SPOZYWCZE":
-            return "Jedzenie";
-        case "DZIECI":
-            return "Dzieci";
-        case "TRANSPORT":
-            return "Transport";
-        case "CIALO":
-            return "Cialo";
-        case "BANKOMAT":
-            return "Wypłaty z bankomatu";
-        case "OPLATY":
-            return "Opłaty stałe";
-        case "DOM":
-            return "Dom";
-        case "KARTA_KREDYTOWA":
-            return "Karta kredytowa";
-        case "ROWER":
-            return "Rower";
-        default:
-            return "Inne";
-    }
-}
-
 export function mapSubcategories(subCategory) {
     //console.log("Mapping subcategory: " + subCategory)
     switch(subCategory) {
