@@ -6,7 +6,6 @@ import { Row, Col } from 'react-bootstrap';
 import Container from 'react-bootstrap/Container';
 import { getCategorizedStatsSynch } from '../../backend/stats';
 import { getCategorizedStatBarChartData } from '../../utils/charts';
-import { mapSubcategories } from '../../utils/parse';
 import {
   Chart,
   Legend,
@@ -45,7 +44,7 @@ function StatsCategorized() {
 
     let subcategories = []
     for (let i = 0; i < statsCategorized.length; i++) {
-      const categorySubcategories = Object.keys(statsCategorized[i].subcategoryStat).map(subCategory => mapSubcategories(subCategory));
+      const categorySubcategories = Object.keys(statsCategorized[i].subcategoryStat);
       subcategories = subcategories.concat(categorySubcategories);
     }
 

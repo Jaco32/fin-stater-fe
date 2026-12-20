@@ -33,7 +33,7 @@ export function parseTransactions(transactions, excludeFunction, modalShowFuncti
                     <td style={{whiteSpace: 'nowrap'}}>{transactions[i].date.substr(0, 10)}</td>
                     <td style={{textAlign: 'center'}}>{plnFormatter.format(transactions[i].amount)}</td>
                     <td style={{textAlign: 'center'}}>{transactions[i].category}</td>
-                    <td>{mapSubcategories(transactions[i].subcategory)}</td>
+                    <td>{transactions[i].subcategory}</td>
                     <td>{transactions[i].description}</td>
                     <td>{transactions[i].additional_info}</td>
                     <td>{transactions[i].additional_info_2}</td>
@@ -91,46 +91,4 @@ export function parseOverallStats(overallStats)
     }
 
     return overallStatsTBody;
-}
-
-export function mapSubcategories(subCategory) {
-    //console.log("Mapping subcategory: " + subCategory)
-    switch(subCategory) {
-        case "SPOZYWCZE_MARKETY":
-            return "Markety";
-        case "SPOZYWCZE_ZAMAWIANE":
-            return "Zamawiane";
-        case "SPOZYWCZE_SLODKOSCI":
-            return "Słodkości";
-        case "SPOZYWCZE_OTHER":
-            return "Pozostałe";
-        case "DZIECI_PLACOWKI":
-            return "Placówki";
-        case "DZIECI_OTHER":
-            return "Pozostałe";
-        case "CIALO_ZDROWIE":
-            return "Zdrowie";
-        case "CIALO_HIGIENA":
-            return "Higiena";
-        case "CIALO_BEAUTY":
-            return "Beauty";
-        case "CIALO_OTHER":
-            return "Pozostałe";
-        case "TRANSPORT_AUTO_PALIWO":
-            return "Auto - Paliwo"
-        case "TRANSPORT_AUTO_SERWIS":
-            return "Auto - Serwis";
-        case "TRANSPORT_PARKING":
-            return "Parkingi"
-        case "TRANSPORT_BILETY":
-            return "Bilety";            
-        case "AUTO_OTHER":
-            return "Pozostałe";
-        case "OPLATY_SUBSKRYPCJE":
-            return "Subskrypcje";
-        case "OPLATY_OTHER":
-            return "Pozostałe";
-        default:
-            return "Pozostałe";
-    }
 }

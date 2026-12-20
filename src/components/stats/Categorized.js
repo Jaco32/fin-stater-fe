@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { mapSubcategories } from '../../utils/parse';
 import { filterTableByTransactionCategory } from '../../utils/filter'
 
 function Categorized({stPerCt}) {
@@ -29,7 +28,7 @@ function Categorized({stPerCt}) {
         }
 
         for (let i = 0; i < categorizedStats.length; i++) {
-          const subcategoriesKeys = Object.keys(categorizedStats[i].subcategoryStat).map(subCategory => mapSubcategories(subCategory));
+          const subcategoriesKeys = Object.keys(categorizedStats[i].subcategoryStat);
           const subcategorizedStatsTBody = []
           if (toogle.get(mappedCategories[i]) === true) {
             const subcategoriesValues = Object.values(categorizedStats[i].subcategoryStat);
