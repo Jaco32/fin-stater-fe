@@ -6,7 +6,7 @@ export function parseTransactions(transactions, excludeFunction, modalShowFuncti
         
         const plnFormatter = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN" });
         const transactionsItems = []
-        let colorPalette = ['table-warning', 'table-info', 'table-active']
+        let colorPalette = ['rgba(253, 161, 68, 0.2)', 'rgba(175, 0, 254, 0.2)', 'rgba(249, 215, 90, 0.2)', 'rgba(201, 202, 207, 0.2)']
         const colorsMapping = new Map();
         
         for (let i = 0; i < transactions.length; i++) {
@@ -25,27 +25,27 @@ export function parseTransactions(transactions, excludeFunction, modalShowFuncti
             }
             
             transactionsItems.push(
-                <tr id={"tttr"+i} key={i} className={bgColor}>
-                    <th style={{ fontSize: '16px' }}>
+                <tr id={"tttr"+i} key={i}>
+                    <td style={{ fontSize: '16px', backgroundColor: bgColor }}>
                         <span onClick={modalShowFunction} style={{ cursor: 'pointer' }}>&#9997;</span>
                         <span onClick={excludeFunction} style={{ cursor: 'pointer' }}>&#9757;</span>
-                    </th>
-                    <td style={{whiteSpace: 'nowrap'}}>{transactions[i].date.substr(0, 10)}</td>
-                    <td style={{textAlign: 'center'}}>{plnFormatter.format(transactions[i].amount)}</td>
-                    <td style={{textAlign: 'center'}}>{transactions[i].category}</td>
-                    <td>{transactions[i].subcategory}</td>
-                    <td>{transactions[i].description}</td>
-                    <td>{transactions[i].additional_info}</td>
-                    <td>{transactions[i].additional_info_2}</td>
-                    <td>{transactions[i].sender}</td>
-                    <td>{transactions[i].receiver}</td>
-                    <td style={{whiteSpace: 'nowrap'}}>{transactions[i].type}</td>
+                    </td>
+                    <td style={{whiteSpace: 'nowrap', backgroundColor: bgColor}}>{transactions[i].date.substr(0, 10)}</td>
+                    <td style={{textAlign: 'center', backgroundColor: bgColor}}>{plnFormatter.format(transactions[i].amount)}</td>
+                    <td style={{textAlign: 'center', backgroundColor: bgColor}}>{transactions[i].category}</td>
+                    <td style={{backgroundColor: bgColor}}>{transactions[i].subcategory}</td>
+                    <td style={{backgroundColor: bgColor}}>{transactions[i].description}</td>
+                    <td style={{backgroundColor: bgColor}}>{transactions[i].additional_info}</td>
+                    <td style={{backgroundColor: bgColor}}>{transactions[i].additional_info_2}</td>
+                    <td style={{backgroundColor: bgColor}}>{transactions[i].sender}</td>
+                    <td style={{backgroundColor: bgColor}}>{transactions[i].receiver}</td>
+                    <td style={{whiteSpace: 'nowrap', backgroundColor: bgColor }}>{transactions[i].type}</td>
                 </tr>
             );
 
         }
 
-        return transactionsItems;
+        return [transactionsItems, colorsMapping];
     }
 }
 

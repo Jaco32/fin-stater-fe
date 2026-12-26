@@ -171,7 +171,7 @@ function Transactions({mappedCategories, mappedSubcategories}) {
     }
 
     const rawTransactions = getTransactionsSynch([location.state.username, location.state.password])
-    const parsedTransactions = parseTransactions(rawTransactions, excludeTransactionFromStats, handleModalShow)
+    const [parsedTransactions, colorsMapping] = parseTransactions(rawTransactions, excludeTransactionFromStats, handleModalShow)
 
     const transactionKinds = new Set();
     for (let i = 0; i < rawTransactions.length; i++) {
@@ -253,6 +253,16 @@ function Transactions({mappedCategories, mappedSubcategories}) {
                 <select className='form-select form-select-sm'>
                     {Array.from(transactionKinds).map(transactionKind => <option>{transactionKind}</option>)}
                 </select>
+              </Col>
+            </Row>
+            <Row className='mt-2'>
+              <Col>
+                {Array.from(colorsMapping, ([key, value]) => (
+                  <div className='form-check' style={{backgroundColor: value}}>
+			              <input className='form-check-input' type='checkbox'/>
+	                  <label className='form-check-label'>{key}</label>
+                  </div>
+                ))}
               </Col>
             </Row>
           </Col>
