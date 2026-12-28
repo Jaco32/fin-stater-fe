@@ -19,16 +19,13 @@ import {
   LineElement,
   Title
 } from 'chart.js';
-import { useLocation } from 'react-router-dom';
 
 function StatsMonthly() {
     console.log("StatsMonthly - entered")
 
-    const location = useLocation(); 
-
     Chart.register(ArcElement, Legend, Tooltip, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title);
 
-    const monthlyStats = getMonthlyStatsSynch([location.state.username, location.state.password])
+    const monthlyStats = getMonthlyStatsSynch()
     const monthlyStatBarChartData = getMonthlyStatBarChartData(monthlyStats)
     const monthlyStatBarChartOptions = {
       interaction: {

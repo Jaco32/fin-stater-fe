@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { getTransactionsSynch } from '../backend/stats';
 import { parseTransactions } from '../utils/parse';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Container, Row, Col, Modal, Button } from 'react-bootstrap';
 
 function Transactions({mappedCategories, mappedSubcategories}) {
@@ -17,7 +17,6 @@ function Transactions({mappedCategories, mappedSubcategories}) {
       setModalState([true, dBTransactionsTableId]);
     }
     
-    const location = useLocation();
     const transactionsTableRef = useRef(null);
     const navigate = useNavigate();
     var visibleRows = [];
@@ -150,13 +149,7 @@ function Transactions({mappedCategories, mappedSubcategories}) {
         const visibleDbIds = visibleRows.map(i => rawTransactions[i].id);
         xhr.send(visibleDbIds.toString());
         
-        navigate('/overall', {
-            state: {
-                username: location.state.username,
-                password: location.state.password
-            },
-            replace: true
-        })
+        navigate('/overall')
     }
 
     function excludeTransactionFromStats() {
@@ -170,7 +163,7 @@ function Transactions({mappedCategories, mappedSubcategories}) {
       setTransactionExclusion((prev) => !prev)
     }
 
-    const rawTransactions = getTransactionsSynch([location.state.username, location.state.password])
+    const rawTransactions = getTransactionsSynch()
     const [parsedTransactions, colorsMapping] = parseTransactions(rawTransactions, excludeTransactionFromStats, handleModalShow)
 
     const transactionKinds = new Set();
@@ -324,10 +317,7 @@ function Transactions({mappedCategories, mappedSubcategories}) {
 
       var xhr = new XMLHttpRequest();
       xhr.open("PATCH", process.env.REACT_APP_BACKEND_URL + '/transaction/categories/update', false);
-      
-      const creds = btoa(location.state.username + ":" + location.state.password);
-      xhr.setRequestHeader('Authorization', 'Basic ' + creds)
-      
+      xhr.withCredentials = true;
       const formSelects = event.target.getElementsByTagName('select');
       const reqFormData = new FormData();
       reqFormData.append("id", isModalOpen[1]);
@@ -336,13 +326,7 @@ function Transactions({mappedCategories, mappedSubcategories}) {
 
       xhr.send(reqFormData);
       
-      navigate("/overall", {
-          state: {
-              username: location.state.username,
-              password: location.state.password
-          },
-          replace: true
-      })
+      navigate("/overall");
     }
 }
 

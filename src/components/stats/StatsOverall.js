@@ -20,16 +20,13 @@ import {
   LineElement,
   Title
 } from 'chart.js';
-import { useLocation } from 'react-router-dom';
 
 function StatsOverall() {
     console.log("StatsOverall - entered")
 
-    const location = useLocation(); 
-
     Chart.register(ArcElement, Legend, Tooltip, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title);
 
-    const statsOverall = getOverallStatsSynch([location.state.username, location.state.password]);
+    const statsOverall = getOverallStatsSynch();
     const parsedStatsOverall = parseOverallStats(statsOverall)
     const overallBarData = getOverallStatBarChartData(statsOverall)
     const overallBarOptions = {

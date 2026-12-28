@@ -17,19 +17,31 @@ function SignUp() {
             data[key] = value;
         });
         
-        var xhr = new XMLHttpRequest();
+        const xhr = new XMLHttpRequest();
         const creds = btoa(data['name-set-login-input'] + ":" + data['name-set-psw-input'])
         const createUserUrl = process.env.REACT_APP_BACKEND_URL + '/user/create'
         xhr.open("POST", createUserUrl, false);
         xhr.send(creds);
 
-        if (xhr.status === 200) navigate('/upload_transactions', {
-            state: {
-                username: data['name-set-login-input'],
-                password: data['name-set-psw-input']
-            },
-            replace: true
-        });
+        if(xhr.status === 200) {
+            const xhr2 = new XMLHttpRequest();
+            xhr2.open(
+                "GET",
+                process.env.REACT_APP_BACKEND_URL + '/user/session',
+                false,
+                data['name-set-login-input'],
+                data['name-set-psw-input']
+            )
+            xhr2.send()
+
+            if (xhr2.status === 200) navigate('/upload_transactions', {
+                state: {
+                    username: data['name-set-login-input'],
+                    password: data['name-set-psw-input']
+                },
+                replace: true
+            });
+        }
     }
 
     return (

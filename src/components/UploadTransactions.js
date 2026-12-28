@@ -1,29 +1,21 @@
 import Header from './Header';
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 function UploadTransactions() {
     console.log("UploadTransactions - Rendering")
 
     const navigate = useNavigate();
-    const location = useLocation();
 
     function handleFileUpload() {
         var xhr = new XMLHttpRequest();
         xhr.open("POST", process.env.REACT_APP_BACKEND_URL + '/transaction/upload/', false);
-        const creds = btoa(location.state.username + ":" + location.state.password);
-        xhr.setRequestHeader('Authorization', 'Basic ' + creds)
+        xhr.withCredentials = true;
         const file = document.getElementById('id-transactions-file-upload').files[0];
         const reqFormData = new FormData();
         reqFormData.append("fileName", file.name);
         reqFormData.append("fileContent", file);
         xhr.send(reqFormData);
-        navigate("/overall", {
-            state: {
-                username: location.state.username,
-                password: location.state.password
-            },
-            replace: true
-        })
+        navigate("/overall")
     }
 
     return (
