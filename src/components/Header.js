@@ -46,20 +46,13 @@ function Header() {
         
         var xhr = new XMLHttpRequest();
         xhr.open("POST", process.env.REACT_APP_BACKEND_URL + '/transaction/upload/', false);
-        const creds = btoa(location.state.username + ":" + location.state.password);
-        xhr.setRequestHeader('Authorization', 'Basic ' + creds)
+        xhr.withCredentials = true;
         const file = event.target.files[0];
         const reqFormData = new FormData();
         reqFormData.append("fileName", file.name);
         reqFormData.append("fileContent", file);
         xhr.send(reqFormData);
-        navigate("/overall", {
-            state: {
-                username: location.state.username,
-                password: location.state.password
-            },
-            replace: true
-        })
+        navigate("/overall");
     }
 
     function handleStatsClear() {

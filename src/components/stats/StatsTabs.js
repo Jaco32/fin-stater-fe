@@ -1,19 +1,12 @@
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 function StatsTabs() {
     console.log('StatsTabs - entered')
 
     const navigate = useNavigate();
-    const location = useLocation();
 
     function navigateToStat(path) {
-        navigate(path, {
-            state: {
-                username: location.state.username,
-                password: location.state.password
-            },
-            replace: true
-        })
+        navigate(path);
     }
 
     return (

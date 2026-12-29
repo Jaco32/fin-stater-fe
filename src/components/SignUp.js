@@ -34,13 +34,7 @@ function SignUp() {
             )
             xhr2.send()
 
-            if (xhr2.status === 200) navigate('/upload_transactions', {
-                state: {
-                    username: data['name-set-login-input'],
-                    password: data['name-set-psw-input']
-                },
-                replace: true
-            });
+            if (xhr2.status === 200) navigate('/upload_transactions');
         }
     }
 

@@ -28,13 +28,19 @@ function SignIn()
         xhr.setRequestHeader('Authorization', 'Basic ' + creds)
         xhr.send(null);
         
-        if (xhr.status === 200) navigate('/overall', {
-            state: {
-                username: data['name-enter-login-input'],
-                password: data['name-enter-psw-input']
-            },
-            replace: true
-        });
+        if (xhr.status === 200) {
+            const xhr2 = new XMLHttpRequest();
+            xhr2.open(
+                "GET",
+                process.env.REACT_APP_BACKEND_URL + '/user/session',
+                false,
+                data['name-enter-login-input'],
+                data['name-enter-psw-input']
+            )
+            xhr2.send()     
+
+            if (xhr2.status === 200) navigate('/overall');
+        }
     }
 
     return (
