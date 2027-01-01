@@ -154,10 +154,9 @@ function Transactions({mappedCategories, mappedSubcategories}) {
 
     function excludeTransactionFromStats() {
       const dBTransactionsTableId = rawTransactions[window.event.target.parentNode.parentNode.rowIndex-1].id
-      const urlPart = "/transaction/toogleforstats/" + dBTransactionsTableId
-      console.log("Sending '" + urlPart + "'")
       let xhr = new XMLHttpRequest()
-      xhr.open('PATCH', process.env.REACT_APP_BACKEND_URL + urlPart, false)
+      xhr.open('PATCH', process.env.REACT_APP_BACKEND_URL + "/transaction/toogleforstats/" + dBTransactionsTableId, false)
+      xhr.withCredentials = true;
       xhr.send(null)
 
       setTransactionExclusion((prev) => !prev)
